@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  {% set s = font_scale | default(1.0) %}
+  /* KaTeX 公式 */
+  .katex-display {
+    margin: {{ (18 * s) | round | int }}px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .katex {
+    color: #111827;
+  }
+  body {
+    width: 1080px;
+    height: 1440px;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    background:
+      linear-gradient(180deg, rgba(240, 253, 250, 0.72) 0%, rgba(255, 255, 255, 0) 24%),
+      #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: {{ (70 * s) | round | int }}px {{ (78 * s) | round | int }}px {{ (64 * s) | round | int }}px;
+    overflow: hidden;
+  }
+  /* 页面标题栏 */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: {{ (34 * s) | round | int }}px;
+    padding-bottom: {{ (18 * s) | round | int }}px;
+    border-bottom: 1px solid #D1FAE5;
+    position: relative;
+  }
+  .header::before {
+    content: "";
+    width: 34px;
+    height: 8px;
+    background: linear-gradient(90deg, #14B8A6, #F59E0B);
+    border-radius: 4px;
+    flex: 0 0 auto;
+  }
+  .header-title {
+    font-size: {{ (31 * s) | round | int }}px;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: 0;
+  }
+  /* 正文区域 */
+  .content {
+    flex: 1;
+    font-size: {{ (30 * s) | round | int }}px;
+    color: #1E293B;
+    line-height: {{ 1.68 if s >= 0.9 else 1.56 }};
+    word-break: break-word;
+    overflow: hidden;
+    letter-spacing: 0;
+  }
+  .content h1 {
+    font-size: {{ (42 * s) | round | int }}px;
+    font-weight: 800;
+    margin: {{ (22 * s) | round | int }}px 0 {{ (16 * s) | round | int }}px;
+    color: #0F172A;
+    letter-spacing: 0;
+  }
+  .content h2 {
+    font-size: {{ (37 * s) | round | int }}px;
+    font-weight: 700;
+    margin: {{ (18 * s) | round | int }}px 0 {{ (14 * s) | round | int }}px;
+    color: #0F172A;
+    letter-spacing: 0;
+  }
+  .content h3 {
+    font-size: {{ (34 * s) | round | int }}px;
+    font-weight: 600;
+    margin: {{ (16 * s) | round | int }}px 0 {{ (12 * s) | round | int }}px;
+    color: #0F766E;
+    letter-spacing: 0;
+  }
+  .content p {
+    margin-bottom: {{ (18 * s) | round | int }}px;
+  }
+  .content ul, .content ol {
+    padding-left: {{ (48 * s) | round | int }}px;
+    margin-bottom: {{ (18 * s) | round | int }}px;
+  }
+  .content li {
+    margin-bottom: {{ (8 * s) | round | int }}px;
+  }
+  .content strong {
+    color: #0F766E;
+    font-weight: 700;
+  }
+  .content em {
+    font-style: italic;
+  }
+  .content code {
+    background: #ECFDF5;
+    color: #0F766E;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: {{ (29 * s) | round | int }}px;
+    font-family: "SF Mono", "Fira Code", monospace;
+  }
+  .content pre {
+    background: #F8FAFC;
+    border: 1px solid #CCFBF1;
+    padding: {{ (20 * s) | round | int }}px;
+    border-radius: 8px;
+    margin-bottom: {{ (20 * s) | round | int }}px;
+    overflow: hidden;
+    font-size: {{ (27 * s) | round | int }}px;
+    line-height: 1.5;
+  }
+  .content pre code {
+    background: none;
+    padding: 0;
+    font-size: {{ (27 * s) | round | int }}px;
+  }
+  .content blockquote {
+    border-left: 4px solid #14B8A6;
+    padding-left: 22px;
+    margin: {{ (16 * s) | round | int }}px 0;
+    color: #475569;
+    font-style: normal;
+  }
+  /* 任务列表 */
+  .content li.task-item {
+    list-style: none;
+    margin-left: -24px;
+  }
+  .content .checkbox {
+    font-size: {{ (34 * s) | round | int }}px;
+    margin-right: 8px;
+  }
+  .content .checkbox.checked {
+    color: #0F766E;
+  }
+  .content .checkbox.unchecked {
+    color: #9CA3AF;
+  }
+  .content li.task-item.done {
+    color: #6B7280;
+    text-decoration: line-through;
+  }
+  /* 页脚 */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: {{ (24 * s) | round | int }}px;
+    padding-top: {{ (18 * s) | round | int }}px;
+    border-top: 1px solid #D1FAE5;
+  }
+  .page-num {
+    font-size: {{ (24 * s) | round | int }}px;
+    color: #64748B;
+    font-family: "SF Mono", "Fira Code", monospace;
+  }
+  .progress-bar {
+    width: 200px;
+    height: 4px;
+    background: #E2E8F0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: {{ progress_pct }}%;
+    background: linear-gradient(90deg, #14B8A6, #F59E0B);
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-title">{{ article_title }}</div>
+  </div>
+  <div class="content">
+    {{ content }}
+  </div>
+  <div class="footer">
+    <span class="page-num">{{ current_page }} / {{ total_pages }}</span>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+</script>
+</body>
+</html>

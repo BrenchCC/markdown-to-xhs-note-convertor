@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  {% set s = font_scale | default(1.0) %}
+  body {
+    width: 1080px;
+    height: 1440px;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    background:
+      linear-gradient(180deg, rgba(236, 253, 245, 0.82) 0%, rgba(255, 255, 255, 0) 34%),
+      #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 96px 86px 80px;
+    overflow: hidden;
+  }
+  .decorator-top {
+    width: 112px;
+    height: 8px;
+    background: linear-gradient(90deg, #14B8A6, #F59E0B);
+    border-radius: 4px;
+  }
+  .title {
+    font-size: {{ (68 * s) | round | int }}px;
+    font-weight: 800;
+    color: #111827;
+    text-align: left;
+    line-height: 1.25;
+    letter-spacing: 0;
+    max-width: 860px;
+    word-break: break-word;
+  }
+  .title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 2px;
+    background: #14B8A6;
+    margin-top: 34px;
+  }
+  .subtitle {
+    font-size: {{ (32 * s) | round | int }}px;
+    font-weight: 400;
+    color: #475569;
+    text-align: left;
+    line-height: 1.65;
+    max-width: 820px;
+    word-break: break-word;
+    margin-top: 36px;
+  }
+  .decorator-bottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    border-top: 1px solid #D1FAE5;
+  }
+  .dot {
+    display: none;
+  }
+  .page-info {
+    font-size: 24px;
+    color: #64748B;
+    font-family: "SF Mono", "Fira Code", monospace;
+    letter-spacing: 0;
+  }
+  .page-info::before {
+    content: "Agentic RL Notes";
+    margin-right: 28px;
+    color: #14B8A6;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="decorator-top"></div>
+  <main>
+    <div class="title">{{ title }}</div>
+    {% if subtitle %}
+    <div class="subtitle">{{ subtitle }}</div>
+    {% endif %}
+  </main>
+  <div class="decorator-bottom">
+    <span class="dot"></span>
+    <span class="page-info">共 {{ total_pages }} 页</span>
+    <span class="dot"></span>
+  </div>
+</body>
+</html>
